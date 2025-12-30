@@ -45,35 +45,32 @@
     </developers>
 
     <modules>
-        <!-- Level 0: Target Platform -->
-        <module>../target-platform</module>
-
         <!-- Level 1: Core API -->
-        <module>../core/api</module>
+        <module>core/api</module>
 
         <!-- Level 2: Business Logic -->
-        <module>../core/impl</module>
-        <module>../ecs/model</module>
+        <module>core/impl</module>
+        <module>ecs/model</module>
 
         <!-- Level 3: Assets System -->
-        <module>../assets</module>
+        <module>assets</module>
 
         <!-- Level 4: UI Foundation -->
-        <module>../ui/app</module>
-        <module>../ui/theme</module>
+        <module>ui/app</module>
+        <module>ui/theme</module>
 
         <!-- Level 5: Editor Modules -->
-        <module>../ui/views/scene</module>
-        <module>../ui/views/properties</module>
-        <module>../ui/views/hierarchy</module>
-        <module>../ui/views/assets</module>
+        <module>ui/views/scene</module>
+        <module>ui/views/properties</module>
+        <module>ui/views/hierarchy</module>
+        <module>ui/views/assets</module>
 
         <!-- Level 6: Runtime Bridge -->
-        <module>../runtime/bridge</module>
-        <module>../runtime/libgdx</module>
+        <module>runtime/bridge</module>
+        <module>runtime/libgdx</module>
 
         <!-- Level 7: Testing -->
-        <module>../ui/tests</module>
+        <module>ui/tests</module>
     </modules>
 
     <properties>
@@ -587,7 +584,7 @@
         <profile>
             <id>skip-tests</id>
             <properties>
-                <skipTests>true</maven.test.skip>
+                <skipTests>true</skipTests>
             </properties>
         </profile>
 
