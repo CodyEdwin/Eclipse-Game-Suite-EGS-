@@ -40,19 +40,9 @@
             <artifactId>org.osgi.service.component</artifactId>
         </dependency>
 
-        <!-- Eclipse Platform -->
-        <dependency>
-            <groupId>org.eclipse.platform</groupId>
-            <artifactId>org.eclipse.core.runtime</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.platform</groupId>
-            <artifactId>org.eclipse.jface</artifactId>
-        </dependency>
-
         <!-- Zay-ES (ECS) -->
         <dependency>
-            <groupId>com.github.zay代金券se</groupId>
+            <groupId>com.simsilica</groupId>
             <artifactId>zay-es</artifactId>
         </dependency>
     </dependencies>

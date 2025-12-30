@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS ECS Model
+Bundle-SymbolicName: com.egs.ecs.model
+Bundle-Version: 3.0.0.qualifier
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ com.egs.core.api,
+ com.simsilica.zay-es;version="[1.6,2)",
+ *
+Export-Package: 
+ com.egs.ecs.model;version="3.0.0",
+ com.egs.ecs.model.components;version="3.0.0",
+ com.egs.ecs.model.systems;version="3.0.0"
+Bundle-Classpath: .

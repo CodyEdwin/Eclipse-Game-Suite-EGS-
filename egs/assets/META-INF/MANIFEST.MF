@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS Assets
+Bundle-SymbolicName: com.egs.assets
+Bundle-Version: 3.0.0.qualifier
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ com.egs.core.api,
+ *
+Export-Package: 
+ com.egs.assets;version="3.0.0",
+ com.egs.assets.loaders;version="3.0.0",
+ com.egs.assets.processors;version="3.0.0"
+Bundle-Classpath: .

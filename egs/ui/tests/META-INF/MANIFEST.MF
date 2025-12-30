@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS UI Tests
+Bundle-SymbolicName: com.egs.ui.tests
+Bundle-Version: 3.0.0.qualifier
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ com.egs.core.api,
+ com.egs.core.impl,
+ com.egs.ui.app,
+ org.junit.jupiter.api;version="[5.10,6)",
+ *
+Export-Package: 
+ com.egs.ui.tests;version="3.0.0"
+Bundle-Classpath: .

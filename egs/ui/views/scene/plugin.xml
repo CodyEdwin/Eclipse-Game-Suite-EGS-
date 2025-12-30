@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <!-- Scene Editor View Contribution -->
+   <extension
+         point="org.eclipse.ui.views">
+      <view
+            name="Scene Editor"
+            category="com.egs.editor"
+            class="com.egs.editor.scene.SceneEditorView"
+            icon="icons/egs_scene_editor.png"
+            id="com.egs.editor.scene.SceneEditorView">
+      </view>
+   </extension>
+
+   <!-- Perspective Contribution -->
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+            targetID="com.egs.ui.perspective">
+         <view
+               relative="org.eclipse.ui.editorss"
+               relationship="right"
+               ratio="0.7"
+               visible="true"
+               id="com.egs.editor.scene.SceneEditorView">
+         </view>
+      </perspectiveExtension>
+   </extension>
+
+   <!-- Editor Input Factory for Scenes -->
+   <extension
+         point="org.eclipse.ui.editors">
+      <editorContentTypeBinding
+            editorClass="com.egs.editor.scene.SceneEditorView"
+            contentTypeId="com.egs.editor.sceneContentType">
+      </editorContentTypeBinding>
+   </extension>
+
+   <!-- Key Bindings -->
+   <extension
+         point="org.eclipse.ui.bindings">
+      <scheme
+            name="EGS Scene Editor"
+            parentId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            id="com.egs.editor.scene.acceleratorScheme">
+      </scheme>
+      <key
+            schemeId="com.egs.editor.scene.acceleratorScheme"
+            commandId="com.egs.editor.scene.commands.play"
+            keySequence="CTRL+ALT+P">
+      </key>
+      <key
+            schemeId="com.egs.editor.scene.acceleratorScheme"
+            commandId="com.egs.editor.scene.commands.pause"
+            keySequence="CTRL+ALT+SPACE">
+      </key>
+      <key
+            schemeId="com.egs.editor.scene.acceleratorScheme"
+            commandId="com.egs.editor.scene.commands.stop"
+            keySequence="CTRL+ALT+S">
+      </key>
+      <key
+            schemeId="com.egs.editor.scene.acceleratorScheme"
+            commandId="com.egs.editor.scene.commands.step"
+            keySequence="CTRL+ALT+T">
+      </key>
+   </extension>
+
+   <!-- Commands -->
+   <extension
+         point="org.eclipse.ui.commands">
+      <command
+            name="Play Scene"
+            description="Start playing the scene"
+            id="com.egs.editor.scene.commands.play">
+      </command>
+      <command
+            name="Pause Scene"
+            description="Pause the playing scene"
+            id="com.egs.editor.scene.commands.pause">
+      </command>
+      <command
+            name="Stop Scene"
+            description="Stop playing the scene"
+            id="com.egs.editor.scene.commands.stop">
+      </command>
+      <command
+            name="Step Frame"
+            description="Step one frame forward"
+            id="com.egs.editor.scene.commands.step">
+      </command>
+   </extension>
+
+   <!-- Action Sets -->
+   <extension
+         point="org.eclipse.ui.actionSets">
+      <actionSet
+            label="EGS Scene Editor Actions"
+            visible="true"
+            id="com.egs.editor.scene.actionSet">
+         <action
+               label="Play"
+               tooltip="Play the scene"
+               icon="icons/play.png"
+               commandId="com.egs.editor.scene.commands.play"
+               style="pushButton"
+               id="com.egs.editor.scene.actions.play">
+         </action>
+         <action
+               label="Pause"
+               tooltip="Pause the scene"
+               icon="icons/pause.png"
+               commandId="com.egs.editor.scene.commands.pause"
+               style="pushButton"
+               id="com.egs.editor.scene.actions.pause">
+         </action>
+         <action
+               label="Stop"
+               tooltip="Stop the scene"
+               icon="icons/stop.png"
+               commandId="com.egs.editor.scene.commands.stop"
+               style="pushButton"
+               id="com.egs.editor.scene.actions.stop">
+         </action>
+         <actionSetTarget
+               contributionURI="bundleclass://com.egs.editor.scene/com.egs.editor.scene.SceneEditorView">
+         </actionSetTarget>
+      </actionSet>
+   </extension>
+
+   <!-- Property Pages -->
+   <extension
+         point="org.eclipse.ui.propertyPages">
+      <page
+            name="Scene Properties"
+            category="com.egs.editor"
+            class="com.egs.editor.scene.properties.ScenePropertyPage"
+            id="com.egs.editor.scene.properties">
+         <enabledWhen>
+            <instanceof
+                  value="com.egs.ecs.model.Scene">
+            </instanceof>
+         </enabledWhen>
+      </page>
+   </extension>
+
+   <!-- Context Menu -->
+   <extension
+         point="org.eclipse.ui.popupMenus">
+      <viewerContribution
+            targetID="com.egs.editor.scene.contextMenu"
+            id="com.egs.editor.scene.popupMenu">
+         <action
+               label="Create Entity"
+               tooltip="Create a new entity in the scene"
+               class="com.egs.editor.scene.actions.CreateEntityAction"
+               id="com.egs.editor.scene.actions.createEntity">
+         </action>
+         <action
+               label="Import Asset"
+               tooltip="Import an asset into the scene"
+               class="com.egs.editor.scene.actions.ImportAssetAction"
+               id="com.egs.editor.scene.actions.importAsset">
+         </action>
+         <separator
+               name="group1"
+               visible="true">
+         </separator>
+         <action
+               label="Snap to Grid"
+               tooltip="Toggle grid snapping"
+               class="com.egs.editor.scene.actions.SnapToGridAction"
+               id="com.egs.editor.scene.actions.snapToGrid">
+         </action>
+      </viewerContribution>
+   </extension>
+
+   <!-- Markers for Scene Errors -->
+   <extension
+         id="sceneMarker"
+         name="Scene Error"
+         point="org.eclipse.core.resources.markers">
+      <super
+            type="org.eclipse.core.resources.problemmarker">
+      </super>
+      <super
+            type="org.eclipse.core.resources.taskmarker">
+      </super>
+      <attribute
+            name="scenePath">
+      </attribute>
+      <attribute
+            name="entityId">
+      </attribute>
+   </extension>
+</plugin>

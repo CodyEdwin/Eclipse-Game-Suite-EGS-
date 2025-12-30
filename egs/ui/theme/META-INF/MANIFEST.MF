@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS UI Theme
+Bundle-SymbolicName: com.egs.ui.theme
+Bundle-Version: 3.0.0.qualifier
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ org.eclipse.jface;version="[3.14,4)",
+ org.eclipse.e4.ui.css.core;version="[0.13,1)",
+ *
+Export-Package: 
+ com.egs.ui.theme;version="3.0.0"
+Bundle-Classpath: .

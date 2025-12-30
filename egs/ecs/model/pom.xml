@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.egs</groupId>
+        <artifactId>com.egs.parent</artifactId>
+        <version>3.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>com.egs.ecs.model</artifactId>
+    <packaging>eclipse-plugin</packaging>
+
+    <name>Eclipse Game Suite - ECS Model</name>
+    <description>
+        Entity Component System data model and implementation.
+    </description>
+
+    <dependencies>
+        <!-- Zay-ES (ECS) -->
+        <dependency>
+            <groupId>com.simsilica</groupId>
+            <artifactId>zay-es</artifactId>
+        </dependency>
+
+        <!-- EGS Core API -->
+        <dependency>
+            <groupId>com.egs</groupId>
+            <artifactId>com.egs.core.api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

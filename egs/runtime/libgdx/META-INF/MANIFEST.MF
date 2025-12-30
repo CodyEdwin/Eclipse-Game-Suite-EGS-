@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS Runtime LibGDX
+Bundle-SymbolicName: com.egs.runtime.libgdx
+Bundle-Version: 3.0.0.qualifier
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ com.egs.core.api,
+ com.egs.core.impl,
+ com.badlogicgames.gdx;version="[1.12,2)",
+ *
+Export-Package: 
+ com.egs.runtime.libgdx;version="3.0.0"
+Bundle-Classpath: .

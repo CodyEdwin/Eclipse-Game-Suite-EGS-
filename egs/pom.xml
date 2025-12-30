@@ -87,6 +87,11 @@
         <eclipse.jdt.version>3.19.0</eclipse.jdt.version>
         <eclipse.pde.version>3.15.0</eclipse.pde.version>
 
+        <!-- Build -->
+        <tycho.version>4.0.8</tycho.version>
+        <build.helper.version>3.6.0</build.helper.version>
+        <maven.bundle.version>5.1.9</maven.bundle.version>
+
         <!-- Third-Party Libraries -->
         <libgdx.version>1.12.1</libgdx.version>
         <lwjgl.version>3.3.3</lwjgl.version>
@@ -97,11 +102,6 @@
         <junit.version>5.10.2</junit.version>
         <swtbot.version>4.0.0</swtbot.version>
         <sikulix.version>2.0.5</sikulix.version>
-
-        <!-- Build -->
-        <tycho.version>4.0.8</tycho.version>
-        <build.helper.version>3.6.0</build.helper.version>
-        <maven.bundle.version>5.1.9</maven.bundle.version>
 
         <!-- Enforced Properties -->
         <jacoco.minimum.coverage>100</jacoco.minimum.coverage>
@@ -140,58 +140,6 @@
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.util.tracker</artifactId>
                 <version>${osgi.version}</version>
-            </dependency>
-
-            <!-- Eclipse Platform -->
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.core.runtime</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.jface</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.ui.workbench</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.ui.ide</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.ui.views</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.ui.editors</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.help</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.e4.ui.bindings</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.e4.ui.css.core</artifactId>
-                <version>${eclipse.rcp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.platform</groupId>
-                <artifactId>org.eclipse.e4.ui.css.swt.theme</artifactId>
-                <version>${eclipse.rcp.version}</version>
             </dependency>
 
             <!-- LibGDX -->
@@ -247,7 +195,7 @@
 
             <!-- Zay-ES (ECS) -->
             <dependency>
-                <groupId>com.github.zay代金券se</groupId>
+                <groupId>com.simsilica</groupId>
                 <artifactId>zay-es</artifactId>
                 <version>${zay-es.version}</version>
             </dependency>
@@ -393,14 +341,6 @@
                     <version>${tycho.version}</version>
                     <extensions>true</extensions>
                     <configuration>
-                        <target>
-                            <artifact>
-                                <groupId>com.egs</groupId>
-                                <artifactId>com.egs.target</artifactId>
-                                <version>${project.version}</version>
-                                <classifier>${target.classifier}</classifier>
-                            </artifact>
-                        </target>
                         <environments>
                             <environment>
                                 <os>linux</os>
@@ -514,8 +454,29 @@
                         <excludeFilterFile>${project.basedir}/../build/spotbugs-exclude.xml</excludeFilterFile>
                     </configuration>
                 </plugin>
+
             </plugins>
         </pluginManagement>
+        
+        <!-- Apply plugins to this build -->
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-maven-plugin</artifactId>
+                <version>${tycho.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>target-platform-configuration</artifactId>
+                <version>${tycho.version}</version>
+                <configuration>
+                    <executionEnvironment>JavaSE-21</executionEnvironment>
+                    <pomDependencies>consider</pomDependencies>
+                    <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
+                </configuration>
+            </plugin>
+        </plugins>
     </build>
 
     <profiles>
@@ -607,8 +568,8 @@
             <layout>p2</layout>
         </repository>
         <repository>
-            <id>maven-central</id>
-            <url>https://repo1.maven.org/maven2/</url>
+            <id>eclipse-platform-simplified</id>
+            <url>https://download.eclipse.org/eclipse/updates/4.34/</url>
             <layout>p2</layout>
         </repository>
     </repositories>

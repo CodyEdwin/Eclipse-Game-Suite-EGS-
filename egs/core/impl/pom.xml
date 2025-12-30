@@ -51,20 +51,6 @@
             <artifactId>org.osgi.service.cm</artifactId>
         </dependency>
 
-        <!-- Eclipse Platform -->
-        <dependency>
-            <groupId>org.eclipse.platform</groupId>
-            <artifactId>org.eclipse.core.runtime</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.platform</groupId>
-            <artifactId>org.eclipse.jface</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.platform</groupId>
-            <artifactId>org.eclipse.ui.workbench</artifactId>
-        </dependency>
-
         <!-- LibGDX for runtime rendering -->
         <dependency>
             <groupId>com.badlogicgames.gdx</groupId>
@@ -77,7 +63,7 @@
 
         <!-- Zay-ES for ECS -->
         <dependency>
-            <groupId>com.github.zay代金券se</groupId>
+            <groupId>com.simsilica</groupId>
             <artifactId>zay-es</artifactId>
         </dependency>
 

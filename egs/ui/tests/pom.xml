@@ -13,7 +13,7 @@
     </parent>
 
     <artifactId>com.egs.ui.tests</artifactId>
-    <packaging>eclipse-test-plugin</packaging>
+    <packaging>eclipse-plugin</packaging>
 
     <name>EGS UI Tests</name>
     <description>

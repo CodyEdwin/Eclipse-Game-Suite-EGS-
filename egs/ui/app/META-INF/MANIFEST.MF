@@ -1,0 +1,23 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS UI Application
+Bundle-SymbolicName: com.egs.ui.app
+Bundle-Version: 3.0.0.qualifier
+Bundle-Activator: com.egs.ui.app.Application
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: 
+ com.egs.core.api,
+ com.egs.core.impl,
+ org.osgi.framework;version="[1.8,2)",
+ org.eclipse.core.runtime;version="[3.14,4)",
+ org.eclipse.jface;version="[3.14,4)",
+ org.eclipse.ui.workbench;version="[3.14,4)",
+ org.eclipse.ui;version="[3.14,4)",
+ org.eclipse.ui.views;version="[3.14,4)",
+ *
+Export-Package: 
+ com.egs.ui.app;version="3.0.0",
+ com.egs.ui.app.perspectives;version="3.0.0",
+ com.egs.ui.app.handlers;version="3.0.0"
+Bundle-Classpath: .
