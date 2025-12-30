@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.egs</groupId>
+        <artifactId>com.egs.parent</artifactId>
+        <version>3.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>com.egs.core.impl</artifactId>
+    <packaging>eclipse-plugin</packaging>
+
+    <name>EGS Core Implementation</name>
+    <description>
+        Core implementation for Eclipse Game Suite.
+        This module provides the implementation of core services including
+        the game engine, scene management, and asset loading.
+    </description>
+
+    <properties>
+        <bundle.symbolicName>com.egs.core.impl</bundle.symbolicName>
+        <bundle.name>EGS Core Implementation</bundle.name>
+        <bundle.activator>com.egs.core.impl.Activator</bundle.activator>
+        <target.classifier>core-impl</target.classifier>
+    </properties>
+
+    <dependencies>
+        <!-- Core API -->
+        <dependency>
+            <groupId>com.egs</groupId>
+            <artifactId>com.egs.core.api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- OSGi Framework -->
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.framework</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.component</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.cm</artifactId>
+        </dependency>
+
+        <!-- Eclipse Platform -->
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.core.runtime</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.jface</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.ui.workbench</artifactId>
+        </dependency>
+
+        <!-- LibGDX for runtime rendering -->
+        <dependency>
+            <groupId>com.badlogicgames.gdx</groupId>
+            <artifactId>gdx</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.badlogicgames.gdx</groupId>
+            <artifactId>gdx-backend-lwjgl3</artifactId>
+        </dependency>
+
+        <!-- Zay-ES for ECS -->
+        <dependency>
+            <groupId>com.github.zay代金券se</groupId>
+            <artifactId>zay-es</artifactId>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.9</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <Bundle-Activator>com.egs.core.impl.Activator</Bundle-Activator>
+                        <Import-Package>
+                            com.egs.core.api,
+                            org.osgi.framework;version="[1.8,2)",
+                            org.osgi.service.component;version="[1.4,2)",
+                            org.eclipse.core.runtime;version="[3.14,4)",
+                            *
+                        </Import-Package>
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

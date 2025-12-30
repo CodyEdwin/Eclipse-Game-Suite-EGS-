@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <!-- Application Definition -->
+   <extension
+         id="application"
+         point="org.eclipse.core.runtime.applications">
+      <application
+            cardinality="singleton-global"
+            thread="main"
+            visible="true">
+         <run class="com.egs.ui.app.Application"/>
+      </application>
+   </extension>
+
+   <!-- Product Definition -->
+   <extension
+         id="product"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="com.egs.ui.app.application"
+            name="Eclipse Game Suite"
+            description="The definitive Java game development environment">
+         <property
+               name="appName"
+               value="Eclipse Game Suite"/>
+         <property
+               name="applicationXMI"
+               value="com.egs.ui.app/Application.e4xmi"/>
+         <property
+               name="cssTheme"
+               value="com.egs.ui.theme.dark"/>
+         <property
+               name="preventAppClose"
+               value="false"/>
+         <property
+               name="showProgress"
+               value="true"/>
+         <property
+               name="splashBounds"
+               value="x:0, y:0, width:400, height:300"/>
+      </product>
+   </extension>
+
+   <!-- Perspectives -->
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="com.egs.ui.app.perspectives.GameEditorPerspective"
+            fixed="false"
+            icon="icons/egs_icon.png"
+            id="com.egs.ui.perspectives.gameEditor"
+            name="Game Editor">
+      </perspective>
+      <perspective
+            class="com.egs.ui.app.perspectives.DebugPerspective"
+            fixed="false"
+            icon="icons/debug_perspective.png"
+            id="com.egs.ui.perspectives.debug"
+            name="Debug">
+      </perspective>
+   </extension>
+
+   <!-- Views -->
+   <extension
+         point="org.eclipse.ui.views">
+      <view
+            class="com.egs.ui.app.views.SceneHierarchyViewPart"
+            icon="icons/hierarchy.png"
+            id="com.egs.ui.views.hierarchy"
+            name="Hierarchy"
+            restorable="true">
+      </view>
+      <view
+            class="com.egs.ui.app.views.PropertiesViewPart"
+            icon="icons/properties.png"
+            id="com.egs.ui.views.properties"
+            name="Properties"
+            restorable="true">
+      </view>
+      <view
+            class="com.egs.ui.app.views.AssetBrowserViewPart"
+            icon="icons/assets.png"
+            id="com.egs.ui.views.assets"
+            name="Assets"
+            restorable="true">
+      </view>
+      <view
+            class="com.egs.ui.app.views.ScenePreviewViewPart"
+            icon="icons/preview.png"
+            id="com.egs.ui.views.preview"
+            name="Preview"
+            restorable="true">
+      </view>
+      <view
+            class="com.egs.ui.app.views.ConsoleViewPart"
+            icon="icons/console.png"
+            id="com.egs.ui.views.console"
+            name="Console"
+            restorable="true">
+      </view>
+      <view
+            class="com.egs.ui.app.views.ProfilerViewPart"
+            icon="icons/profiler.png"
+            id="com.egs.ui.views.profiler"
+            name="Profiler"
+            restorable="true">
+      </view>
+   </extension>
+
+   <!-- Editors -->
+   <extension
+         point="org.eclipse.ui.editors">
+      <editor
+            class="com.egs.ui.app.editors.SceneEditorPart"
+            default="false"
+            icon="icons/scene_editor.png"
+            id="com.egs.ui.editors.scene"
+            name="Scene Editor">
+      </editor>
+      <editor
+            class="com.egs.ui.app.editors.MaterialEditorPart"
+            default="false"
+            icon="icons/material_editor.png"
+            id="com.egs.ui.editors.material"
+            name="Material Editor">
+      </editor>
+      <editor
+            class="com.egs.ui.app.editors.ScriptEditorPart"
+            default="true"
+            icon="icons/script_editor.png"
+            id="com.egs.ui.editors.script"
+            name="Script Editor">
+      </editor>
+   </extension>
+
+   <!-- Commands -->
+   <extension
+         point="org.eclipse.ui.commands">
+      <command
+            defaultHandler="com.egs.ui.app.handlers.NewProjectHandler"
+            id="com.egs.ui.commands.newProject"
+            name="New Project">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.OpenProjectHandler"
+            id="com.egs.ui.commands.openProject"
+            name="Open Project">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.SaveHandler"
+            id="com.egs.ui.commands.save"
+            name="Save">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.SaveAsHandler"
+            id="com.egs.ui.commands.saveAs"
+            name="Save As">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.RunGameHandler"
+            id="com.egs.ui.commands.runGame"
+            name="Run Game">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.StopGameHandler"
+            id="com.egs.ui.commands.stopGame"
+            name="Stop Game">
+      </command>
+      <command
+            defaultHandler="com.egs.ui.app.handlers.PauseGameHandler"
+            id="com.egs.ui.commands.pauseGame"
+            name="Pause Game">
+      </command>
+   </extension>
+
+   <!-- Handlers -->
+   <extension
+         point="org.eclipse.ui.handlers">
+      <handler
+            class="com.egs.ui.app.handlers.NewProjectHandler"
+            commandId="com.egs.ui.commands.newProject">
+      </handler>
+      <handler
+            class="com.egs.ui.app.handlers.OpenProjectHandler"
+            commandId="com.egs.ui.commands.openProject">
+      </handler>
+      <handler
+            class="com.egs.ui.app.handlers.SaveHandler"
+            commandId="com.egs.ui.commands.save">
+      </handler>
+      <handler
+            class="com.egs.ui.app.handlers.RunGameHandler"
+            commandId="com.egs.ui.commands.runGame">
+      </handler>
+   </extension>
+
+   <!-- Menus -->
+   <extension
+         point="org.eclipse.ui.menus">
+      <menuContribution
+            locationURI="menu:file?after=new">
+         <command
+               commandId="com.egs.ui.commands.newProject"
+               icon="icons/new_project.png"
+               id="com.egs.ui.menus.newProject"
+               label="New Game Project"
+               style="push">
+         </command>
+         <command
+               commandId="com.egs.ui.commands.openProject"
+               icon="icons/open_project.png"
+               id="com.egs.ui.menus.openProject"
+               label="Open Project"
+               style="push">
+         </command>
+         <separator
+               id="com.egs.ui.menus.file.separator1"
+               visible="true">
+         </separator>
+      </menuContribution>
+      <menuContribution
+            locationURI="menu:file?after=save">
+         <command
+               commandId="com.egs.ui.commands.saveAs"
+               icon="icons/save_as.png"
+               id="com.egs.ui.menus.saveAs"
+               label="Save As"
+               style="push">
+         </command>
+      </menuContribution>
+      <menuContribution
+            locationURI="menu:project">
+         <command
+               commandId="com.egs.ui.commands.runGame"
+               icon="icons/run.png"
+               id="com.egs.ui.menus.runGame"
+               label="Run Game"
+               style="push">
+         </command>
+         <command
+               commandId="com.egs.ui.commands.stopGame"
+               icon="icons/stop.png"
+               id="com.egs.ui.menus.stopGame"
+               label="Stop Game"
+               style="push">
+         </command>
+      </menuContribution>
+   </extension>
+
+   <!-- Toolbar -->
+   <extension
+         point="org.eclipse.ui.toolbar">
+      <toolbar
+            id="com.egs.ui.toolbar.main"
+            name="Main Toolbar">
+         <command
+               commandId="com.egs.ui.commands.newProject"
+               icon="icons/new_project.png"
+               id="com.egs.ui.toolbar.newProject"
+               tooltip="New Game Project">
+         </command>
+         <command
+               commandId="com.egs.ui.commands.openProject"
+               icon="icons/open_project.png"
+               id="com.egs.ui.toolbar.openProject"
+               tooltip="Open Project">
+         </command>
+         <separator
+               id="com.egs.ui.toolbar.separator1"
+               visible="true">
+         </separator>
+         <command
+               commandId="com.egs.ui.commands.save"
+               icon="icons/save.png"
+               id="com.egs.ui.toolbar.save"
+               tooltip="Save">
+         </command>
+         <separator
+               id="com.egs.ui.toolbar.separator2"
+               visible="true">
+         </separator>
+         <command
+               commandId="com.egs.ui.commands.runGame"
+               icon="icons/run.png"
+               id="com.egs.ui.toolbar.runGame"
+               tooltip="Run Game">
+         </command>
+         <command
+               commandId="com.egs.ui.commands.stopGame"
+               icon="icons/stop.png"
+               id="com.egs.ui.toolbar.stopGame"
+               tooltip="Stop Game">
+         </command>
+         <command
+               commandId="com.egs.ui.commands.pauseGame"
+               icon="icons/pause.png"
+               id="com.egs.ui.toolbar.pauseGame"
+               tooltip="Pause Game">
+         </command>
+      </toolbar>
+   </extension>
+
+   <!-- Key Bindings -->
+   <extension
+         point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.egs.ui.commands.save"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+S">
+         <parameter
+               name="org.eclipse.ui.commands.prompt"
+               value="Save">
+         </parameter>
+      </key>
+      <key
+            commandId="com.egs.ui.commands.runGame"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="F5">
+      </key>
+      <key
+            commandId="com.egs.ui.commands.stopGame"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="Shift+F5">
+      </key>
+   </extension>
+
+   <!-- Startup -->
+   <extension
+         point="org.eclipse.ui.startup">
+      <startup
+            class="com.egs.ui.app.EarlyStartup">
+      </startup>
+   </extension>
+</plugin>

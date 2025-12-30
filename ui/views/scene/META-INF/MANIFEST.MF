@@ -1,0 +1,29 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EGS Scene Editor View
+Bundle-SymbolicName: com.egs.editor.scene; singleton:=true
+Bundle-Version: 3.0.0.qualifier
+Bundle-Activator: com.egs.editor.scene.internal.SceneEditorActivator
+Bundle-Vendor: Eclipse Game Suite Project
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Import-Package: org.osgi.framework;version="[1.8,2)",
+ org.osgi.service.component;version="[1.4,2)",
+ org.eclipse.core.runtime;version="[3.14,4)",
+ org.eclipse.ui;version="[3.109,4)",
+ org.eclipse.ui.part;version="[3.9,4)",
+ org.eclipse.swt;version="[3.100,4)",
+ org.eclipse.swt.awt;version="[3.100,4)",
+ org.eclipse.jface;version="[3.14,4)",
+ org.eclipse.core.resources;version="[3.12,4)",
+ com.badlogic.gdx;version="[1.12,2)",
+ com.badlogic.gdx.backends.lwjgl3;version="[1.12,2)",
+ com.egs.core.api;version="[3.0,4)",
+ com.egs.core.impl;version="[3.0,4)",
+ com.egs.ecs.model;version="[3.0,4)"
+Export-Package: com.egs.editor.scene,
+ com.egs.editor.scene.internal,
+ com.egs.editor.scene.listeners,
+ com.egs.editor.scene.render,
+ com.egs.editor.scene.input
+Bundle-ActivationPolicy: lazy
+Eclipse-RegisterBuddy: com.egs.core.api

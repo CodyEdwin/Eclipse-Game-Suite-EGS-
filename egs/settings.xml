@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                              https://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <profiles>
+        <profile>
+            <id>egs-release</id>
+            <properties>
+                <tycho.version>4.0.8</tycho.version>
+                <eclipse.repo.url>https://download.eclipse.org/releases/2024-12</eclipse.repo.url>
+                <platform.version>2024-12</platform.version>
+            </properties>
+            <repositories>
+                <repository>
+                    <id>eclipse-platform</id>
+                    <url>${eclipse.repo.url}</url>
+                    <layout>p2</layout>
+                </repository>
+                <repository>
+                    <id>libgdx</id>
+                    <url>https://libgdx.com/nightly/</url>
+                    <layout>p2</layout>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>egs-release</activeProfile>
+    </activeProfiles>
+
+    <mirrors>
+        <mirror>
+            <id>egs-mirror</id>
+            <name>Eclipse Game Suite Release Mirror</name>
+            <url>https://repo.egs.dev/maven/</url>
+            <mirrorOf>central</mirrorOf>
+        </mirror>
+    </mirrors>
+
+    <servers>
+        <server>
+            <id>egs-snapshot</id>
+            <username>${env.EGS_NEXUS_USER}</username>
+            <password>${env.EGS_NEXUS_TOKEN}</password>
+        </server>
+        <server>
+            <id>egs-release</id>
+            <username>${env.EGS_NEXUS_USER}</username>
+            <password>${env.EGS_NEXUS_TOKEN}</password>
+        </server>
+    </servers>
+</settings>

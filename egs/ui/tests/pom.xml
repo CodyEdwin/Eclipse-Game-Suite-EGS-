@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.egs</groupId>
+        <artifactId>com.egs.parent</artifactId>
+        <version>3.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>com.egs.ui.tests</artifactId>
+    <packaging>eclipse-test-plugin</packaging>
+
+    <name>EGS UI Tests</name>
+    <description>
+        UI tests for Eclipse Game Suite using SWTBot.
+        This module contains automated tests for the EGS editor interface.
+    </description>
+
+    <properties>
+        <bundle.symbolicName>com.egs.ui.tests</bundle.symbolicName>
+        <bundle.name>EGS UI Tests</bundle.name>
+        <target.classifier>ui-tests</target.classifier>
+    </properties>
+
+    <dependencies>
+        <!-- Core API -->
+        <dependency>
+            <groupId>com.egs</groupId>
+            <artifactId>com.egs.core.api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Core Implementation -->
+        <dependency>
+            <groupId>com.egs</groupId>
+            <artifactId>com.egs.core.impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- UI App -->
+        <dependency>
+            <groupId>com.egs</groupId>
+            <artifactId>com.egs.ui.app</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.eclipse.swtbot</groupId>
+            <artifactId>org.eclipse.swtbot.eclipse.junit.headless</artifactId>
+            <version>${swtbot.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.swtbot</groupId>
+            <artifactId>org.eclipse.swtbot.forms</artifactId>
+            <version>${swtbot.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-surefire-plugin</artifactId>
+                <version>${tycho.version}</version>
+                <configuration>
+                    <argLine>-Dswt.testmode=true</argLine>
+                    <useUIHarness>true</useUIHarness>
+                    <application>com.egs.ui.app.application</application>
+                    <product>com.egs.ui.app.product</product>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
