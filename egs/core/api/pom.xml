@@ -40,10 +40,10 @@
             <artifactId>org.osgi.service.component</artifactId>
         </dependency>
 
-        <!-- Zay-ES (ECS) -->
+        <!-- Ashley (ECS) -->
         <dependency>
-            <groupId>com.simsilica</groupId>
-            <artifactId>zay-es</artifactId>
+            <groupId>com.badlogicgames.ashley</groupId>
+            <artifactId>ashley</artifactId>
         </dependency>
     </dependencies>
 

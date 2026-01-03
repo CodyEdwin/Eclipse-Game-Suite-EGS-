@@ -82,7 +82,7 @@ A Maven settings file is provided at `settings.xml` which configures:
 Key third-party libraries include:
 - **LibGDX** - Game development framework
 - **LWJGL** - Lightweight Java Game Library
-- **Zay-ES** - Entity Component System library
+- **Ashley** - Entity Component System library
 - **jMonkeyEngine** - 3D game engine
 - **JUnit 5** - Testing framework
 - **SWTBot** - UI testing framework

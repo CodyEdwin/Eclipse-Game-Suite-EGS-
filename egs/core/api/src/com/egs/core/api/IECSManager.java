@@ -11,7 +11,7 @@ package com.egs.core.api;
  * Service interface for managing the Entity Component System.
  * 
  * <p>The IECSManager provides the core data-oriented architecture for game
- * entities in the Eclipse Game Suite. It implements the Zay-ES pattern for
+ * entities in the Eclipse Game Suite. It implements the Ashley ECS pattern for
  * entity management with immutable components, entity sets, and delta tracking.</p>
  * 
  * <p>ECS Architecture Principles:</p>

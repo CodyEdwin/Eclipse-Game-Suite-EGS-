@@ -61,10 +61,10 @@
             <artifactId>gdx-backend-lwjgl3</artifactId>
         </dependency>
 
-        <!-- Zay-ES for ECS -->
+        <!-- Ashley for ECS -->
         <dependency>
-            <groupId>com.simsilica</groupId>
-            <artifactId>zay-es</artifactId>
+            <groupId>com.badlogicgames.ashley</groupId>
+            <artifactId>ashley</artifactId>
         </dependency>
 
         <!-- Logging -->

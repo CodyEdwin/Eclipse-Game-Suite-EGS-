@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 /**
  * Implementation of the IECSManager interface.
  * 
- * <p>This class implements the Zay-ES pattern for entity management with
+ * <p>This class implements the Ashley ECS pattern for entity management with
  * immutable components, entity sets, and delta tracking. It provides
  * high-performance data-oriented architecture suitable for game logic.</p>
  * 

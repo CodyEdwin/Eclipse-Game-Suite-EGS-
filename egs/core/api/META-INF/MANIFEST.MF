@@ -9,7 +9,7 @@ Bundle-RequiredExecutionEnvironment: JavaSE-21
 Import-Package: 
  org.osgi.framework;version="[1.8,2)",
  org.osgi.service.component;version="[1.4,2)",
- com.simsilica.zay-es;version="[1.6,2)"
+ com.badlogic.ashley;version="[1.7,2)"
 Export-Package: 
  com.egs.core.api;version="3.0.0",
  com.egs.core.api.ecs;version="3.0.0",

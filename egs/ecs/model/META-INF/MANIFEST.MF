@@ -7,7 +7,7 @@ Bundle-Vendor: Eclipse Game Suite Project
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Import-Package: 
  com.egs.core.api,
- com.simsilica.zay-es;version="[1.6,2)",
+ com.badlogic.ashley;version="[1.7,2)",
  *
 Export-Package: 
  com.egs.ecs.model;version="3.0.0",

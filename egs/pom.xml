@@ -96,7 +96,7 @@
         <libgdx.version>1.12.1</libgdx.version>
         <lwjgl.version>3.3.3</lwjgl.version>
         <jmonkeyengine.version>3.8.0</jmonkeyengine.version>
-        <zay-es.version>1.6.0</zay-es.version>
+        <ashley.version>1.3.3</ashley.version>
 
         <!-- Testing -->
         <junit.version>5.10.2</junit.version>
@@ -193,11 +193,11 @@
                 <version>${jmonkeyengine.version}</version>
             </dependency>
 
-            <!-- Zay-ES (ECS) -->
+            <!-- Ashley (ECS) -->
             <dependency>
-                <groupId>com.simsilica</groupId>
-                <artifactId>zay-es</artifactId>
-                <version>${zay-es.version}</version>
+                <groupId>com.badlogicgames.ashley</groupId>
+                <artifactId>ashley</artifactId>
+                <version>${ashley.version}</version>
             </dependency>
 
             <!-- Testing -->
